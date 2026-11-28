@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | RoadReady</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+        header {
+            background: #142b45;
+            color: white;
+            padding: 22px 8%;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .booking {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+        .success {
+            color: #16834a;
+            font-weight: bold;
+        }
+        .button {
+            display: inline-block;
+            background: #142b45;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h2>RoadReady - My Bookings</h2>
+</header>
+
+<div class="container">
+    <h1>My Bookings</h1>
+
+    {% for message in app.flashes('success') %}
+        <p class="success">{{ message }}</p>
+    {% endfor %}
+
+    {% if bookings is empty %}
+        <div class="booking">
+            <h3>No bookings yet</h3>
+            <p>You haven't booked any cars.</p>
+            <a class="button" href="{{ path('car_list') }}">Browse Cars</a>
+        </div>
+    {% else %}
+        {% for booking in bookings %}
+            <div class="booking">
+                <h2>{{ booking.car.name }}</h2>
+                <p><strong>Customer:</strong> {{ booking.name }}</p>
+                <p><strong>Phone:</strong> {{ booking.phone }}</p>
+                <p><strong>Pickup:</strong> {{ booking.pickup }}</p>
+                <p><strong>Return:</strong> {{ booking.return }}</p>
+                <p><strong>Days:</strong> {{ booking.days }}</p>
+                <h3>Total: ₹{{ booking.total }}</h3>
+                <p class="success">Booking Confirmed!</p>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <a class="button" href="{{ path('car_list') }}">Back to Cars</a>
+</div>
+
+</body>
+</html>
